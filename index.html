@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bespoke Detail · Alþrif, sótt og skilað</title>
+<meta name="description" content="Bespoke Detail: alþrif að innan sem utan. Við sækjum bílinn og skilum honum aftur. Bókaðu tíma á netinu.">
+<!-- FALIÐ: fjarlægðu þessa línu þegar síðan er opnuð fyrir alla (sjá leiðbeiningar) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Montserrat:wght@500;600&family=Oswald:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#0c0c0d;--bg2:#0f0f10;--card:#121110;--field:#151413;--line:#2b2620;--line2:#3b342a;--gold:#c9a063;--gold2:#e3c38f;--ink:#efe9dd;--ink2:#c8c1b3;--muted:#a8a194;--dim:#8f887a;--bad:#e58c7a;
+  --head:Oswald,"Arial Narrow",sans-serif;--word:Montserrat,system-ui,sans-serif;--body:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--gold)}a:hover{color:var(--gold2)}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rule{display:block;width:64px;height:1px;background:var(--gold)}
+.pattern{position:absolute;inset:0;pointer-events:none;opacity:.16;background-size:64px 128px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='128' viewBox='0 0 64 128'%3E%3Cg fill='none' stroke='%23c9a063' stroke-width='1.1'%3E%3Crect x='6' y='-30' width='22' height='84' rx='11'/%3E%3Crect x='6' y='66' width='22' height='84' rx='11'/%3E%3Crect x='36' y='18' width='22' height='84' rx='11'/%3E%3Cpath d='M28 54c6 0 8 6 8 12M58 102c6 0 6 6 6 8M0 110c4-2 6-6 6-10'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* test-mode ribbon */
+#testbar{background:#3a2c12;color:var(--gold2);text-align:center;font-size:14px;padding:8px 12px;border-bottom:1px solid var(--gold)}
+
+/* header */
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.word{display:flex;flex-direction:column;line-height:1;gap:6px;text-decoration:none;color:var(--gold)}
+.word b{font-family:var(--word);font-weight:500;font-size:22px;letter-spacing:.24em}
+.word span{font-family:var(--word);font-weight:600;font-size:11px;letter-spacing:.42em}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink2);font-family:var(--head);font-size:14px;letter-spacing:.1em;padding:8px 14px;min-width:46px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--head);font-weight:500;letter-spacing:.08em;text-decoration:none;border-radius:2px;min-height:46px;padding:12px 24px;border:1px solid var(--gold);background:var(--gold);color:var(--bg);cursor:pointer;text-transform:uppercase}
+.btn:hover{background:var(--gold2);border-color:var(--gold2);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#4a4236}
+.btn.ghost:hover{border-color:var(--gold);color:var(--ink)}
+.btn[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim);cursor:not-allowed}
+@media (max-width:520px){.hdr-cta{display:none}.word b{font-size:19px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(12,12,13,.92) 45%,rgba(12,12,13,.55) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:64px;padding-bottom:56px}
+.hero-t{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.kicker{margin:0;color:var(--gold);font-family:var(--head);font-size:15px;letter-spacing:.2em}
+h1{margin:0;font-family:var(--head);font-weight:300;font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:.01em;color:#f6f1e6;text-transform:uppercase}
+.lead{margin:0;color:var(--ink2);font-size:19px;max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.photos{flex:1 1 400px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{position:relative;aspect-ratio:3/4;border:1px solid var(--line2);border-radius:4px;overflow:hidden;background:#141312}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.done{border-color:var(--gold)}
+.ph .tag{position:absolute;left:10px;bottom:10px;background:rgba(12,12,13,.85);color:var(--ink);font-family:var(--head);font-size:13px;letter-spacing:.14em;padding:5px 11px;border-radius:2px}
+.ph.done .tag{background:var(--gold);color:var(--bg)}
+
+.points{background:var(--bg2);border-bottom:1px solid var(--line)}
+.points .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding-top:40px;padding-bottom:40px}
+.point{border-left:1px solid var(--gold);padding-left:16px;display:flex;flex-direction:column;gap:6px}
+.point h2{margin:0;color:var(--gold);font-family:var(--head);font-weight:400;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.point p{margin:0;color:#b8b1a3}
+
+/* booking */
+#boka{padding:56px 0 80px;scroll-margin-top:70px}
+#boka h2.big{margin:16px 0 6px;font-family:var(--head);font-weight:300;font-size:clamp(34px,5vw,46px);line-height:1.1;color:#f6f1e6;text-transform:uppercase}
+#boka .sub{margin:0 0 30px;color:#b8b1a3}
+.panel{border:1px solid var(--line2);border-radius:4px;background:var(--card);padding:28px}
+.layout{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.steps{flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:40px}
+.step{display:flex;flex-direction:column;gap:14px;border:0;margin:0;padding:0;min-width:0}
+.step h3,.step legend{margin:0 0 2px;padding:0;font-family:var(--head);font-size:16px;font-weight:400;letter-spacing:.16em;color:var(--gold)}
+.svc{border:1px solid var(--line2);border-radius:4px;background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.svc b{font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.svc span{color:var(--muted);font-size:15px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:3px;cursor:pointer;min-height:44px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.opt .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.opt .r b{font-weight:600}.opt .r span{font-family:var(--head);color:var(--gold)}
+.opt small{font-size:13px;opacity:.75}
+.opt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.opt[aria-pressed="true"] .r span{color:var(--bg)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.day{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:1px;width:66px;padding:9px 0;border-radius:3px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.day small{font-size:13px;opacity:.8}.day b{font-family:var(--head);font-weight:400;font-size:20px}.day i{font-style:normal;font-size:12px;opacity:.8}
+.day[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.wk{flex:none;align-self:stretch;width:1px;background:var(--line2);margin:0 4px}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slot{font-weight:600;padding:11px 24px;min-height:46px;border-radius:2px;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--ink)}
+.slot[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.note{margin:0;font-size:14px;color:var(--dim)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label{font-size:14px;color:var(--ink2)}
+.f input,.f textarea{background:var(--field);border:1px solid var(--line2);border-radius:3px;padding:12px 14px;color:var(--ink);min-height:48px;width:100%}
+.f textarea{resize:vertical;min-height:96px}
+.f input::placeholder,.f textarea::placeholder{color:#6f685c}
+.f input[aria-invalid="true"],.f textarea[aria-invalid="true"]{border-color:var(--bad)}
+.f .err{font-size:13px;color:var(--bad);margin:0}
+.plate{text-transform:uppercase;letter-spacing:.1em}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink2);font-size:15px;min-height:44px;padding:4px 0}
+.check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+aside.sum{flex:1 1 300px;min-width:0;position:sticky;top:90px;display:flex;flex-direction:column;gap:12px}
+.sum .lbl{color:var(--gold);font-family:var(--head);letter-spacing:.18em;font-size:14px}
+.sum .row{display:flex;justify-content:space-between;gap:12px}
+.sum .row span:first-child{color:var(--muted)}.sum .row span:last-child{text-align:right}
+.sum .tot{border-top:1px solid var(--line);padding-top:14px;align-items:baseline}
+.sum .tot span:last-child{font-family:var(--head);font-size:30px;color:var(--gold);white-space:nowrap}
+.sum .hint{font-size:13px;color:var(--dim)}
+.sum .btn{width:100%;font-size:17px;min-height:52px;margin-top:4px}
+.formerr{margin:0;font-size:14px;color:var(--bad)}
+.state h3{margin:0;font-family:var(--head);font-weight:300;font-size:36px;color:#f6f1e6;text-transform:uppercase}
+.state p{margin:0;color:var(--ink2)}
+.state{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.state.ok{border-color:var(--gold)}
+@media (max-width:860px){aside.sum{position:static}}
+
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);background:#0a0a0b}
+footer .pattern{opacity:.08}
+footer .wrap{position:relative;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px;color:var(--muted);font-size:15px}
+footer .col{display:flex;flex-direction:column;gap:4px}
+footer .word{flex-direction:row;align-items:baseline;gap:10px}
+footer .word b{font-size:16px}footer .word span{font-size:10px}
+footer .right{text-align:right}
+@media (max-width:560px){footer .right{text-align:left}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="testbar" hidden role="status"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="word" href="#" aria-label="Bespoke Detail"><b>BESPOKE</b><span>DETAIL</span></a>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Tungumál / Language">
+        <button type="button" data-lang="is" aria-pressed="true">IS</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn hdr-cta" href="#boka" data-t="cta"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="hero-t">
+      <span class="rule"></span>
+      <p class="kicker" data-t="kicker"></p>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="ctas"><a class="btn" href="#boka" data-t="pick"></a><a class="btn ghost" href="#innifalid" data-t="what"></a></div>
+    </div>
+    <div class="photos">
+      <figure class="ph" style="margin:0"><img src="i-thvotti.jpg" width="720" height="960" data-t-alt="alt1" alt=""><figcaption class="tag" data-t="lbl1"></figcaption></figure>
+      <figure class="ph done" style="margin:0"><img src="tilbuinn.jpg" width="720" height="960" data-t-alt="alt2" alt=""><figcaption class="tag" data-t="lbl2"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="points" id="innifalid">
+  <div class="wrap">
+    <div class="point"><h2 data-t="p1h"></h2><p data-t="p1"></p></div>
+    <div class="point"><h2 data-t="p2h"></h2><p data-t="p2"></p></div>
+    <div class="point"><h2 data-t="p3h"></h2><p data-t="p3"></p></div>
+  </div>
+</section>
+
+<section id="boka" aria-labelledby="bokah">
+  <div class="wrap">
+    <span class="rule"></span>
+    <h2 class="big" id="bokah" data-t="h2"></h2>
+    <p class="sub" data-t="sub"></p>
+
+    <div id="st-loading" class="panel state"><p data-t="loading"></p></div>
+
+    <div id="st-closed" class="panel state" hidden>
+      <h3 data-t="closedH"></h3>
+      <p data-t="closedP"></p>
+      <p id="closedContact" hidden></p>
+    </div>
+
+    <div id="st-done" class="panel state ok" hidden tabindex="-1">
+      <span class="lbl" style="color:var(--gold);font-family:var(--head);letter-spacing:.18em;font-size:14px" data-t="gotIt"></span>
+      <h3 data-t="thanks"></h3>
+      <p id="doneText"></p>
+      <div><button type="button" class="btn ghost" id="again" data-t="again"></button></div>
+    </div>
+
+    <form id="st-form" class="layout" hidden novalidate>
+      <div class="steps">
+        <fieldset class="step">
+          <legend data-t="s1"></legend>
+          <div class="svc"><b data-t="svc"></b><span data-t="svcDesc"></span></div>
+          <div class="sizes" id="sizes" role="group" data-t-label="sizeLbl"></div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend data-t="s2"></legend>
+          <div class="days" id="days" role="group" data-t-label="dayLbl"></div>
+          <div class="slots" id="slots" role="group" data-t-label="timeLbl"></div>
+          <p class="note" id="todayNote" hidden></p>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend data-t="s3"></legend>
+          <div class="fields">
+            <div class="f"><label for="f_name" data-t="fName"></label><input id="f_name" autocomplete="name" maxlength="100"><p class="err" hidden></p></div>
+            <div class="f" id="ktwrap"><label for="f_kt" data-t="fKt"></label><input id="f_kt" inputmode="numeric" autocomplete="off" placeholder="000000-0000" maxlength="11"><p class="err" hidden></p></div>
+            <div class="f"><label for="f_phone" data-t="fPhone"></label><input id="f_phone" type="tel" autocomplete="tel" maxlength="25"><p class="err" hidden></p></div>
+            <div class="f"><label for="f_email" data-t="fEmail"></label><input id="f_email" type="email" autocomplete="email" maxlength="200"><p class="err" hidden></p></div>
+            <div class="f"><label for="f_plate" data-t="fPlate"></label><input id="f_plate" class="plate" autocomplete="off" maxlength="10"><p class="err" hidden></p></div>
+            <div class="f"><label for="f_model" data-t="fCar"></label><input id="f_model" data-t-ph="fCarPh" maxlength="100"><p class="err" hidden></p></div>
+          </div>
+          <label class="check" id="noktwrap" hidden><input type="checkbox" id="f_nokt"><span data-t="noKt"></span></label>
+          <div class="f"><label for="f_addr" data-t="fWhere"></label><input id="f_addr" autocomplete="street-address" data-t-ph="fWherePh" maxlength="300"><p class="err" hidden></p></div>
+          <div class="f"><label for="f_notes" data-t="fNote"></label><textarea id="f_notes" rows="3" data-t-ph="fNotePh" maxlength="1500"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="f_web">Website</label><input id="f_web" tabindex="-1" autocomplete="off"></div>
+          <label class="check"><input type="checkbox" id="f_agree"><span id="agreeTxt"></span></label>
+          <p class="note" data-t="sizeNote"></p>
+        </fieldset>
+      </div>
+
+      <aside class="sum panel" aria-live="polite">
+        <span class="lbl" data-t="yours"></span>
+        <div class="row"><span data-t="rowSvc"></span><span data-t="svc"></span></div>
+        <div class="row"><span data-t="rowSize"></span><span id="sumSize"></span></div>
+        <div class="row"><span data-t="rowTime"></span><span id="sumTime"></span></div>
+        <div class="row tot"><span data-t="rowPrice"></span><span id="sumPrice"></span></div>
+        <button type="submit" class="btn" id="send" data-t="send"></button>
+        <p class="formerr" id="formErr" hidden role="alert"></p>
+        <span class="hint" data-t="hintOk"></span>
+      </aside>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="col">
+      <span class="word"><b>BESPOKE</b><span>DETAIL</span></span>
+      <span>Smiðjuvegur 9a, 200 Kópavogur</span>
+    </div>
+    <div class="col right">
+      <span id="ftPhone" hidden></span>
+      <span id="ftEmail" hidden></span>
+      <a href="skilmalar.html" id="ftTerms" data-t="terms"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+const T={
+ is:{cta:"Bóka tíma",kicker:"ALÞRIF · SÓTT OG SKILAÐ",h1:"Bíllinn þinn, eins og nýr.",lead:"Við sækjum bílinn, þrífum hann að innan sem utan og skilum honum á sama stað. Þú þarft ekki að gera neitt.",pick:"Velja tíma",what:"Hvað er innifalið",
+  alt1:"Land Rover Discovery blautur í þvotti undir sexhyrningaljósum",alt2:"Sami Land Rover Discovery tilbúinn, gljáandi og þurr",lbl1:"Í ÞVOTTI",lbl2:"TILBÚINN",
+  p1h:"Sótt og skilað",p1:"Við sækjum bílinn heim, á vinnustað eða hótel og skilum honum á sama stað.",p2h:"Ekkert gleymist",p2:"Tjöruhreinsun, felgur, bón, ryksugað, föls, rúður og innrétting.",p3h:"Myndir fyrir og eftir",p3:"Ástand bílsins er skráð og myndað við móttöku og skil.",
+  h2:"Bóka alþrif",sub:"Veldu stærð bíls og tíma. Við staðfestum bókunina með tölvupósti.",loading:"Sæki lausa tíma…",
+  closedH:"Opnum fljótlega",closedP:"Bókanir á netinu opna fljótlega.",closedCall:"Hringdu í okkur í síma {p} til að bóka tíma.",closedMail:"Sendu okkur línu á {e}.",
+  s1:"1 · STÆRÐ BÍLS",svc:"Alþrif",svcDesc:"Allt að innan og utan · sótt og skilað",sizeLbl:"Stærð bíls",s2:"2 · DAGUR OG TÍMI",dayLbl:"Dagur",timeLbl:"Tími",today:"Þarftu tíma í dag? Hringdu í okkur: ",s3:"3 · UPPLÝSINGAR",
+  fName:"Nafn",fKt:"Kennitala",fPhone:"Sími",fEmail:"Netfang",fPlate:"Bílnúmer",fCar:"Tegund bíls",fCarPh:"t.d. Toyota RAV4",fWhere:"Hvar sækjum við bílinn?",fWherePh:"Heimilisfang, vinnustaður eða hótel",fNote:"Athugasemd (valfrjálst)",fNotePh:"Eitthvað annað sem við eigum að vita eða gera?",noKt:"",
+  agreeA:"Ég samþykki ",agreeL:"skilmála og persónuverndarstefnu",agreeB:" Bespoke Detail.",sizeNote:"Verð miðast við stærð bílsins. Ef rangur stærðarflokkur er valinn leiðréttum við verðið áður en bókun er staðfest.",
+  yours:"ÞÍN BEIÐNI",rowSvc:"Þjónusta",rowSize:"Stærð",rowTime:"Tími",rowPrice:"Verð með VSK",send:"Senda beiðni",pickTime:"Veldu tíma",hintOk:"Ekkert er greitt núna. Þú færð staðfestingu í tölvupósti þegar við höfum samþykkt tímann.",
+  gotIt:"BEIÐNI MÓTTEKIN",thanks:"Takk fyrir!",doneA:"Við höfum fengið beiðni um alþrif ",doneB:". Þú færð staðfestingu í tölvupósti á {e} þegar við höfum farið yfir hana.",again:"Senda aðra beiðni",at:" kl. ",
+  terms:"Skilmálar og persónuvernd",testbar:"PRUFUHAMUR: beiðnir héðan eru merktar sem prufa í kerfinu. Viðskiptavinir sjá ekki formið.",
+  sizes:{small:["Fólksbíll","Model 3, Golf, Octavia, Yaris"],mid:["Jepplingur","RAV4, Model Y, Tucson, Sportage"],big:["Jeppi","Land Cruiser, Discovery, Defender, X5"]},
+  WD:["sun","mán","þri","mið","fim","fös","lau"],MO:["jan","feb","mar","apr","maí","jún","júl","ágú","sep","okt","nóv","des"],
+  e:{req:"Vantar",name:"Skráðu nafn.",kt:"Kennitala er 10 tölustafir.",phone:"Skráðu símanúmer.",email:"Skráðu gilt netfang.",plate:"Skráðu bílnúmer.",addr:"Hvar eigum við að sækja bílinn?",slot:"Veldu dag og tíma.",agree:"Hakaðu við skilmálana til að senda.",fix:"Lagaðu reitina sem eru merktir.",
+   closed:"Bókunarsíðan var að loka. Hringdu frekar í okkur.",bad_date:"Þessi dagur er ekki lengur í boði. Veldu annan dag.",too_many:"Of margar beiðnir í röð. Reyndu aftur eftir klukkustund eða hringdu.",busy:"Mikið álag núna. Reyndu aftur eftir smástund eða hringdu.",net:"Ekki tókst að senda. Athugaðu nettenginguna og reyndu aftur.",other:"Eitthvað fór úrskeiðis. Athugaðu upplýsingarnar og reyndu aftur."}},
+ en:{cta:"Book now",kicker:"FULL DETAIL · PICKUP AND RETURN",h1:"Your car, like new.",lead:"We pick up your car, clean it inside and out and return it to the same place. You don’t have to do a thing.",pick:"Choose a time",what:"What’s included",
+  alt1:"Land Rover Discovery wet in the wash bay under hexagon lights",alt2:"The same Land Rover Discovery finished, glossy and dry",lbl1:"IN THE WASH",lbl2:"FINISHED",
+  p1h:"Pickup and return",p1:"We collect the car from your home, workplace or hotel and bring it back to the same place.",p2h:"Nothing missed",p2:"Tar removal, wheels, wax, vacuuming, door jambs, windows and interior.",p3h:"Before and after photos",p3:"The car’s condition is recorded and photographed at pickup and return.",
+  h2:"Book a full detail",sub:"Choose your car size and a time. We confirm the booking by email.",loading:"Loading available times…",
+  closedH:"Opening soon",closedP:"Online booking opens soon.",closedCall:"Call us on {p} to book a time.",closedMail:"Email us at {e}.",
+  s1:"1 · CAR SIZE",svc:"Full detail",svcDesc:"Everything inside and out · pickup and return",sizeLbl:"Car size",s2:"2 · DAY AND TIME",dayLbl:"Day",timeLbl:"Time",today:"Need a time today? Call us: ",s3:"3 · YOUR DETAILS",
+  fName:"Name",fKt:"Icelandic ID number (kennitala)",fPhone:"Phone",fEmail:"Email",fPlate:"Licence plate",fCar:"Car make and model",fCarPh:"e.g. Toyota RAV4",fWhere:"Where do we pick up the car?",fWherePh:"Address, workplace or hotel",fNote:"Notes (optional)",fNotePh:"Anything else we should know or do?",noKt:"I don’t have an Icelandic ID number",
+  agreeA:"I accept the Bespoke Detail ",agreeL:"terms and privacy policy",agreeB:".",sizeNote:"Prices depend on the size of the car. If the wrong size is chosen, we correct the price before confirming the booking.",
+  yours:"YOUR REQUEST",rowSvc:"Service",rowSize:"Size",rowTime:"Time",rowPrice:"Price incl. VAT",send:"Send request",pickTime:"Choose a time",hintOk:"Nothing is paid now. You’ll get an email confirmation once we have approved the time.",
+  gotIt:"REQUEST RECEIVED",thanks:"Thank you!",doneA:"We have received your request for a full detail on ",doneB:". You’ll get a confirmation at {e} once we have reviewed it.",again:"Send another request",at:" at ",
+  terms:"Terms and privacy",testbar:"TEST MODE: requests from here are marked as tests in the system. Customers can’t see the form.",
+  sizes:{small:["Car","Model 3, Golf, Octavia, Yaris"],mid:["Compact SUV","RAV4, Model Y, Tucson, Sportage"],big:["Large SUV","Land Cruiser, Discovery, Defender, X5"]},
+  WD:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MO:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  e:{req:"Required",name:"Enter your name.",kt:"A kennitala has 10 digits.",phone:"Enter a phone number.",email:"Enter a valid email.",plate:"Enter the licence plate.",addr:"Where should we pick up the car?",slot:"Choose a day and time.",agree:"Accept the terms to send.",fix:"Please fix the highlighted fields.",
+   closed:"Online booking just closed. Please call us instead.",bad_date:"That day is no longer available. Please choose another day.",too_many:"Too many requests in a row. Try again in an hour or call us.",busy:"We’re very busy right now. Try again shortly or call us.",net:"Couldn’t send. Check your connection and try again.",other:"Something went wrong. Check your details and try again."}}
+};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const kr=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" kr.";
+
+/* Icelandic public holidays: closed */
+function holidays(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  const em=Math.floor((h+l-7*m+114)/31),ed=((h+l-7*m+114)%31)+1,s=new Set();
+  [[1,1],[5,1],[6,17],[12,24],[12,25],[12,26],[12,31]].forEach(([mm,dd])=>s.add(iso(new Date(y,mm-1,dd))));
+  [-3,-2,1,39,50].forEach(o=>s.add(iso(new Date(y,em-1,ed+o))));
+  for(let dd=19;dd<=25;dd++){const x=new Date(y,3,dd);if(x.getDay()===4)s.add(iso(x))}
+  for(let dd=1;dd<=7;dd++){const x=new Date(y,7,dd);if(x.getDay()===1)s.add(iso(x))}
+  return s;
+}
+/* Iceland is on UTC all year */
+const nowIs=()=>{const n=new Date();return new Date(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),12)};
+function openDays(){
+  const t=nowIs(),H=new Set([...holidays(t.getFullYear()),...holidays(t.getFullYear()+1)]),out=[];
+  for(let n=1;n<=28;n++){const x=new Date(t);x.setDate(t.getDate()+n);if(x.getDay()%6&&!H.has(iso(x)))out.push(x)}
+  return out;
+}
+
+const params=new URLSearchParams(location.search);
+const TEST=params.get("prufa")||"";
+let lang=(()=>{const q=params.get("lang");if(q==="en"||q==="is")return q;try{const s=localStorage.getItem("bd_lang");if(s==="en"||s==="is")return s}catch(e){}return /^is\b/i.test(navigator.language||"is")?"is":"en"})();
+const st={size:"small",day:null,slot:null,info:null,sending:false};
+let DAYS=openDays();st.day=iso(DAYS[0]);
+
+const C=window.ELITE_CONFIG||{};
+const BASE=String(C.url||"").trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,"");
+const KEY=String(C.key||"").trim();
+const configured=/^https:\/\//.test(BASE)&&KEY.length>20&&!/PASTE/.test(BASE+KEY);
+async function rpc(name,args){
+  const r=await fetch(BASE+"/rest/v1/rpc/"+name,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},body:JSON.stringify(args||{})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const err=new Error((j&&(j.message||j.hint))||("HTTP "+r.status));err.code=(j&&j.message)||"other";throw err}
+  return j;
+}
+
+function t(k){return T[lang][k]}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t(el.dataset.t)});
+  document.querySelectorAll("[data-t-alt]").forEach(el=>{el.alt=t(el.dataset.tAlt)});
+  document.querySelectorAll("[data-t-ph]").forEach(el=>{el.placeholder=t(el.dataset.tPh)});
+  document.querySelectorAll("[data-t-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.tLabel))});
+  document.title=lang==="en"?"Bespoke Detail · Full detail with pickup and return":"Bespoke Detail · Alþrif, sótt og skilað";
+  const a=$("agreeTxt");a.textContent="";a.append(t("agreeA"));const l=document.createElement("a");l.href="skilmalar.html"+(lang==="en"?"#en":"");l.target="_blank";l.rel="noopener";l.textContent=t("agreeL");a.append(l,t("agreeB"));
+  $("ftTerms").href="skilmalar.html"+(lang==="en"?"#en":"");
+  $("noktwrap").hidden=lang!=="en";
+  if(lang!=="en"&&$("f_nokt").checked){$("f_nokt").checked=false}
+  $("testbar").textContent=t("testbar");
+  contacts();render();
+  document.querySelectorAll(".f .err:not([hidden])").forEach(p=>{const k=p.dataset.k;if(k)p.textContent=T[lang].e[k]});
+  if(!$("formErr").hidden&&$("formErr").dataset.k)$("formErr").textContent=T[lang].e[$("formErr").dataset.k];
+}
+function contacts(){
+  const i=st.info||{},ph=i.phone||"",em=i.email||"";
+  const tel=s=>"tel:"+s.replace(/[^\d+]/g,"");
+  const link=(href,txt)=>{const a=document.createElement("a");a.href=href;a.textContent=txt;return a};
+  $("ftPhone").hidden=!ph;$("ftPhone").replaceChildren(ph?link(tel(ph),ph):"");
+  $("ftEmail").hidden=!em;$("ftEmail").replaceChildren(em?link("mailto:"+em,em):"");
+  const tn=$("todayNote");tn.hidden=!ph;tn.replaceChildren(t("today"),ph?link(tel(ph),ph):"");
+  const cc=$("closedContact");cc.hidden=!(ph||em);cc.replaceChildren();
+  if(ph){const [a,b]=t("closedCall").split("{p}");cc.append(a,link(tel(ph),ph),b)}
+  if(em){if(ph)cc.append(" ");const [a,b]=t("closedMail").split("{e}");cc.append(a,link("mailto:"+em,em),b)}
+}
+function whenText(){
+  const d=DAYS.find(x=>iso(x)===st.day);
+  if(!d||!st.slot)return t("pickTime");
+  return T[lang].WD[d.getDay()]+" "+d.getDate()+(lang==="en"?" ":". ")+T[lang].MO[d.getMonth()]+t("at")+st.slot.replace(/^0/,"");
+}
+function render(){
+  const P=(st.info&&st.info.prices)||{};
+  const sz=$("sizes");sz.replaceChildren();
+  ["small","mid","big"].forEach(k=>{
+    const [n,ex]=T[lang].sizes[k],b=document.createElement("button");
+    b.type="button";b.className="opt";b.setAttribute("aria-pressed",String(st.size===k));
+    b.innerHTML='<span class="r"><b></b><span></span></span><small></small>';
+    b.querySelector("b").textContent=n;b.querySelector(".r span").textContent=P[k]?kr(P[k]):"";b.querySelector("small").textContent=ex;
+    b.onclick=()=>{st.size=k;render()};sz.append(b);
+  });
+  const ds=$("days"),keep=ds.scrollLeft;ds.replaceChildren();
+  let prevWeek=null;
+  DAYS.forEach(x=>{
+    const wk=Math.floor((x-new Date(2024,0,1))/(7*864e5));
+    if(prevWeek!==null&&wk!==prevWeek){const s=document.createElement("span");s.className="wk";s.setAttribute("aria-hidden","true");ds.append(s)}
+    prevWeek=wk;
+    const b=document.createElement("button");b.type="button";b.className="day";b.setAttribute("aria-pressed",String(st.day===iso(x)));
+    b.innerHTML="<small></small><b></b><i></i>";
+    b.querySelector("small").textContent=T[lang].WD[x.getDay()];b.querySelector("b").textContent=x.getDate();b.querySelector("i").textContent=T[lang].MO[x.getMonth()];
+    b.setAttribute("aria-label",x.getDate()+(lang==="en"?" ":". ")+T[lang].MO[x.getMonth()]+" "+T[lang].WD[x.getDay()]);
+    b.onclick=()=>{st.day=iso(x);clearErr("slot");render()};ds.append(b);
+  });
+  ds.scrollLeft=keep;
+  const sl=$("slots");sl.replaceChildren();
+  ["09:00","13:00"].forEach(s=>{const b=document.createElement("button");b.type="button";b.className="slot";b.setAttribute("aria-pressed",String(st.slot===s));b.textContent=(lang==="en"?"":"kl. ")+s.replace(/^0/,"");
+    b.onclick=()=>{st.slot=s;if(!st.day)st.day=iso(DAYS[0]);clearErr("slot");render()};sl.append(b)});
+  $("sumSize").textContent=T[lang].sizes[st.size][0];
+  $("sumTime").textContent=whenText();
+  $("sumPrice").textContent=P[st.size]?kr(P[st.size]):"—";
+  $("ktwrap").hidden=lang==="en"&&$("f_nokt").checked;
+  $("send").disabled=st.sending;
+}
+
+function setErr(id,k){const inp=$(id),p=inp.parentElement.querySelector(".err");inp.setAttribute("aria-invalid","true");p.dataset.k=k;p.textContent=T[lang].e[k];p.hidden=false;p.id=id+"_err";inp.setAttribute("aria-describedby",p.id)}
+function clearErr(id){if(id==="slot"){if($("formErr").dataset.k==="slot")showFormErr(null);return}const inp=$(id);if(!inp)return;const p=inp.parentElement.querySelector(".err");inp.removeAttribute("aria-invalid");inp.removeAttribute("aria-describedby");if(p){p.hidden=true;p.dataset.k=""}}
+function showFormErr(k){const e=$("formErr");e.dataset.k=k||"";e.textContent=k?T[lang].e[k]:"";e.hidden=!k}
+["f_name","f_kt","f_phone","f_email","f_plate","f_addr"].forEach(id=>$(id).addEventListener("input",()=>clearErr(id)));
+$("f_nokt").addEventListener("change",()=>{clearErr("f_kt");render()});
+$("f_agree").addEventListener("change",()=>{if($("formErr").dataset.k==="agree")showFormErr(null)});
+
+function validate(){
+  const v=id=>$(id).value.trim();let first=null;const bad=(id,k)=>{setErr(id,k);if(!first)first=$(id)};
+  ["f_name","f_kt","f_phone","f_email","f_plate","f_addr"].forEach(clearErr);
+  if(v("f_name").length<2)bad("f_name","name");
+  const noKt=lang==="en"&&$("f_nokt").checked;
+  if(!noKt&&v("f_kt").replace(/\D/g,"").length!==10)bad("f_kt","kt");
+  if(v("f_phone").replace(/\D/g,"").length<7)bad("f_phone","phone");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("f_email")))bad("f_email","email");
+  if(v("f_plate").replace(/[^a-z0-9]/gi,"").length<2)bad("f_plate","plate");
+  if(v("f_addr").length<3)bad("f_addr","addr");
+  if(!st.day||!st.slot){showFormErr("slot");if(!first)first=$("days")}
+  else if(first)showFormErr("fix");
+  else if(!$("f_agree").checked){showFormErr("agree");first=$("f_agree")}
+  else showFormErr(null);
+  if(first){first.focus({preventScroll:false});return false}
+  return true;
+}
+
+$("st-form").addEventListener("submit",async e=>{
+  e.preventDefault();if(st.sending)return;
+  if(!validate())return;
+  const v=id=>$(id).value.trim(),noKt=lang==="en"&&$("f_nokt").checked;
+  const p={name:v("f_name"),kt:noKt?"":v("f_kt"),noKt,phone:v("f_phone"),email:v("f_email"),plate:v("f_plate"),model:v("f_model"),size:st.size,date:st.day,time:st.slot,address:v("f_addr"),notes:v("f_notes"),lang,website:v("f_web")};
+  if(TEST)p.test=TEST;
+  st.sending=true;render();
+  try{
+    await rpc("bd_request",{p});
+    const when=whenText(),[a,b]=t("doneB").split("{e}");
+    $("doneText").textContent=t("doneA")+when+a+p.email+b;
+    $("st-form").hidden=true;$("st-done").hidden=false;$("st-done").focus();
+    $("boka").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){
+    const m=String(err&&err.code||"");
+    const k=m==="closed"?"closed":m==="bad_date"?"bad_date":m==="too_many"?"too_many":m==="busy"?"busy":err instanceof TypeError?"net":"other";
+    if(k==="bad_date"){st.day=iso(DAYS[0]);st.slot=null}
+    if(k==="closed"){st.info&&(st.info.open=false);show()}
+    showFormErr(k);
+  }finally{st.sending=false;render()}
+});
+$("again").addEventListener("click",()=>{st.slot=null;$("f_agree").checked=false;$("f_notes").value="";$("st-done").hidden=true;$("st-form").hidden=false;showFormErr(null);render();$("days").focus()});
+
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("bd_lang",lang)}catch(e){}applyLang()}));
+$("f_plate").addEventListener("blur",()=>{$("f_plate").value=$("f_plate").value.toUpperCase().replace(/\s+/g,"")});
+$("f_kt").addEventListener("blur",()=>{const d=$("f_kt").value.replace(/\D/g,"");if(d.length===10)$("f_kt").value=d.slice(0,6)+"-"+d.slice(6)});
+
+function show(){
+  const i=st.info;
+  $("st-loading").hidden=true;
+  const open=!!(i&&i.open);
+  $("st-closed").hidden=open;
+  $("st-form").hidden=!open||!$("st-done").hidden;
+  $("testbar").hidden=!(i&&i.test);
+  contacts();
+}
+async function load(){
+  applyLang();
+  if(!configured){st.info={open:false};show();return}
+  try{st.info=await rpc("bd_public_info",{test:TEST||null})}catch(e){st.info={open:false}}
+  show();render();
+}
+/* a page left open past midnight must not offer yesterday's days */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const d=openDays();if(iso(d[0])!==iso(DAYS[0])){DAYS=d;if(!DAYS.some(x=>iso(x)===st.day)){st.day=iso(DAYS[0]);st.slot=null}render()}}});
+load();
+})();
+</script>
+</body>
+</html>
