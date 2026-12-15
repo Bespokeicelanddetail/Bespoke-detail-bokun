@@ -217,13 +217,15 @@ footer .right{text-align:right}
         <fieldset class="step">
           <legend data-t="s3"></legend>
           <div class="fields">
-            <div class="f"><label for="f_name" data-t="fName"></label><input id="f_name" autocomplete="name" maxlength="100"><p class="err" hidden></p></div>
+            <div class="f"><label for="f_name" id="l_name" data-t="fName"></label><input id="f_name" autocomplete="name" maxlength="100"><p class="err" hidden></p></div>
             <div class="f" id="ktwrap"><label for="f_kt" data-t="fKt"></label><input id="f_kt" inputmode="numeric" autocomplete="off" placeholder="000000-0000" maxlength="11"><p class="err" hidden></p></div>
+            <div class="f" id="compwrap" hidden><label for="f_company" data-t="fCompany"></label><input id="f_company" autocomplete="organization" maxlength="150"><p class="err" hidden></p></div>
             <div class="f"><label for="f_phone" data-t="fPhone"></label><input id="f_phone" type="tel" autocomplete="tel" maxlength="25"><p class="err" hidden></p></div>
             <div class="f"><label for="f_email" data-t="fEmail"></label><input id="f_email" type="email" autocomplete="email" maxlength="200"><p class="err" hidden></p></div>
             <div class="f"><label for="f_plate" data-t="fPlate"></label><input id="f_plate" class="plate" autocomplete="off" maxlength="10"><p class="err" hidden></p></div>
             <div class="f"><label for="f_model" data-t="fCar"></label><input id="f_model" data-t-ph="fCarPh" maxlength="100"><p class="err" hidden></p></div>
           </div>
+          <div class="f"><label for="f_ref" id="l_ref"></label><input id="f_ref" maxlength="200"></div>
           <label class="check" id="noktwrap" hidden><input type="checkbox" id="f_nokt"><span data-t="noKt"></span></label>
           <div class="f"><label for="f_addr" data-t="fWhere"></label><input id="f_addr" autocomplete="street-address" data-t-ph="fWherePh" maxlength="300"><p class="err" hidden></p></div>
           <div class="f"><label for="f_notes" data-t="fNote"></label><textarea id="f_notes" rows="3" data-t-ph="fNotePh" maxlength="1500"></textarea></div>
@@ -274,14 +276,14 @@ const T={
   h2:"Bóka alþrif",sub:"Veldu stærð bíls og tíma. Við staðfestum bókunina með tölvupósti.",loading:"Sæki lausa tíma…",
   closedH:"Opnum fljótlega",closedP:"Bókanir á netinu opna fljótlega.",closedCall:"Hringdu í okkur í síma {p} til að bóka tíma.",closedMail:"Sendu okkur línu á {e}.",
   s1:"1 · STÆRÐ BÍLS",svc:"Alþrif",svcDesc:"Allt að innan og utan · sótt og skilað",sizeLbl:"Stærð bíls",s2:"2 · DAGUR OG TÍMI",dayLbl:"Dagur",timeLbl:"Tími",today:"Þarftu tíma í dag? Hringdu í okkur: ",s3:"3 · UPPLÝSINGAR",
-  fName:"Nafn",fKt:"Kennitala",fPhone:"Sími",fEmail:"Netfang",fPlate:"Bílnúmer",fCar:"Tegund bíls",fCarPh:"t.d. Toyota RAV4",fWhere:"Hvar sækjum við bílinn?",fWherePh:"Heimilisfang, vinnustaður eða hótel",fNote:"Athugasemd (valfrjálst)",fNotePh:"Eitthvað annað sem við eigum að vita eða gera?",noKt:"",
+  fName:"Nafn",fContact:"Tengiliður",fCompany:"Nafn fyrirtækis",fRefCo:"Tilvísun á reikning (valfrjálst)",fRefCoPh:"t.d. pöntunarnúmer, deild eða verknúmer",fRefP:"Upplýsingar á reikning (valfrjálst)",fRefPPh:"t.d. ef reikningurinn á að fara á annan aðila",fKt:"Kennitala",fPhone:"Sími",fEmail:"Netfang",fPlate:"Bílnúmer",fCar:"Tegund bíls",fCarPh:"t.d. Toyota RAV4",fWhere:"Hvar sækjum við bílinn?",fWherePh:"Heimilisfang, vinnustaður eða hótel",fNote:"Athugasemd (valfrjálst)",fNotePh:"Eitthvað annað sem við eigum að vita eða gera?",noKt:"",
   agreeA:"Ég samþykki ",agreeL:"skilmála og persónuverndarstefnu",agreeB:" Bespoke Detail.",sizeNote:"Verð miðast við stærð bílsins. Ef rangur stærðarflokkur er valinn leiðréttum við verðið áður en bókun er staðfest.",
   yours:"ÞÍN BEIÐNI",rowSvc:"Þjónusta",rowSize:"Stærð",rowTime:"Tími",rowPrice:"Verð með VSK",send:"Senda beiðni",pickTime:"Veldu tíma",hintOk:"Ekkert er greitt núna. Þú færð staðfestingu í tölvupósti þegar við höfum samþykkt tímann.",
   gotIt:"BEIÐNI MÓTTEKIN",thanks:"Takk fyrir!",doneA:"Við höfum fengið beiðni um alþrif ",doneB:". Þú færð staðfestingu í tölvupósti á {e} þegar við höfum farið yfir hana.",again:"Senda aðra beiðni",at:" kl. ",
   terms:"Skilmálar og persónuvernd",testbar:"PRUFUHAMUR: beiðnir héðan eru merktar sem prufa í kerfinu. Viðskiptavinir sjá ekki formið.",
   sizes:{small:["Fólksbíll","Model 3, Golf, Octavia, Yaris"],mid:["Jepplingur","RAV4, Model Y, Tucson, Sportage"],big:["Jeppi","Land Cruiser, Discovery, Defender, X5"]},
   WD:["sun","mán","þri","mið","fim","fös","lau"],MO:["jan","feb","mar","apr","maí","jún","júl","ágú","sep","okt","nóv","des"],
-  e:{req:"Vantar",name:"Skráðu nafn.",kt:"Kennitala er 10 tölustafir.",phone:"Skráðu símanúmer.",email:"Skráðu gilt netfang.",plate:"Skráðu bílnúmer.",addr:"Hvar eigum við að sækja bílinn?",slot:"Veldu dag og tíma.",agree:"Hakaðu við skilmálana til að senda.",fix:"Lagaðu reitina sem eru merktir.",
+  e:{req:"Vantar",name:"Skráðu nafn.",company:"Skráðu nafn fyrirtækis.",kt:"Kennitala er 10 tölustafir.",phone:"Skráðu símanúmer.",email:"Skráðu gilt netfang.",plate:"Skráðu bílnúmer.",addr:"Hvar eigum við að sækja bílinn?",slot:"Veldu dag og tíma.",agree:"Hakaðu við skilmálana til að senda.",fix:"Lagaðu reitina sem eru merktir.",
    closed:"Bókunarsíðan var að loka. Hringdu frekar í okkur.",bad_date:"Þessi dagur er ekki lengur í boði. Veldu annan dag.",too_many:"Of margar beiðnir í röð. Reyndu aftur eftir klukkustund eða hringdu.",busy:"Mikið álag núna. Reyndu aftur eftir smástund eða hringdu.",net:"Ekki tókst að senda. Athugaðu nettenginguna og reyndu aftur.",other:"Eitthvað fór úrskeiðis. Athugaðu upplýsingarnar og reyndu aftur."}},
  en:{cta:"Book now",kicker:"FULL DETAIL · PICKUP AND RETURN",h1:"Your car, like new.",lead:"We pick up your car, clean it inside and out and return it to the same place. You don’t have to do a thing.",pick:"Choose a time",what:"What’s included",
   alt1:"Land Rover Discovery wet in the wash bay under hexagon lights",alt2:"The same Land Rover Discovery finished, glossy and dry",lbl1:"IN THE WASH",lbl2:"FINISHED",
@@ -289,14 +291,14 @@ const T={
   h2:"Book a full detail",sub:"Choose your car size and a time. We confirm the booking by email.",loading:"Loading available times…",
   closedH:"Opening soon",closedP:"Online booking opens soon.",closedCall:"Call us on {p} to book a time.",closedMail:"Email us at {e}.",
   s1:"1 · CAR SIZE",svc:"Full detail",svcDesc:"Everything inside and out · pickup and return",sizeLbl:"Car size",s2:"2 · DAY AND TIME",dayLbl:"Day",timeLbl:"Time",today:"Need a time today? Call us: ",s3:"3 · YOUR DETAILS",
-  fName:"Name",fKt:"Icelandic ID number (kennitala)",fPhone:"Phone",fEmail:"Email",fPlate:"Licence plate",fCar:"Car make and model",fCarPh:"e.g. Toyota RAV4",fWhere:"Where do we pick up the car?",fWherePh:"Address, workplace or hotel",fNote:"Notes (optional)",fNotePh:"Anything else we should know or do?",noKt:"I don’t have an Icelandic ID number",
+  fName:"Name",fContact:"Contact person",fCompany:"Company name",fRefCo:"Invoice reference (optional)",fRefCoPh:"e.g. PO number or department",fRefP:"Invoice details (optional)",fRefPPh:"e.g. if the invoice should go to someone else",fKt:"Icelandic ID number (kennitala)",fPhone:"Phone",fEmail:"Email",fPlate:"Licence plate",fCar:"Car make and model",fCarPh:"e.g. Toyota RAV4",fWhere:"Where do we pick up the car?",fWherePh:"Address, workplace or hotel",fNote:"Notes (optional)",fNotePh:"Anything else we should know or do?",noKt:"I don’t have an Icelandic ID number",
   agreeA:"I accept the Bespoke Detail ",agreeL:"terms and privacy policy",agreeB:".",sizeNote:"Prices depend on the size of the car. If the wrong size is chosen, we correct the price before confirming the booking.",
   yours:"YOUR REQUEST",rowSvc:"Service",rowSize:"Size",rowTime:"Time",rowPrice:"Price incl. VAT",send:"Send request",pickTime:"Choose a time",hintOk:"Nothing is paid now. You’ll get an email confirmation once we have approved the time.",
   gotIt:"REQUEST RECEIVED",thanks:"Thank you!",doneA:"We have received your request for a full detail on ",doneB:". You’ll get a confirmation at {e} once we have reviewed it.",again:"Send another request",at:" at ",
   terms:"Terms and privacy",testbar:"TEST MODE: requests from here are marked as tests in the system. Customers can’t see the form.",
   sizes:{small:["Car","Model 3, Golf, Octavia, Yaris"],mid:["Compact SUV","RAV4, Model Y, Tucson, Sportage"],big:["Large SUV","Land Cruiser, Discovery, Defender, X5"]},
   WD:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MO:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
-  e:{req:"Required",name:"Enter your name.",kt:"A kennitala has 10 digits.",phone:"Enter a phone number.",email:"Enter a valid email.",plate:"Enter the licence plate.",addr:"Where should we pick up the car?",slot:"Choose a day and time.",agree:"Accept the terms to send.",fix:"Please fix the highlighted fields.",
+  e:{req:"Required",name:"Enter your name.",company:"Enter the company name.",kt:"A kennitala has 10 digits.",phone:"Enter a phone number.",email:"Enter a valid email.",plate:"Enter the licence plate.",addr:"Where should we pick up the car?",slot:"Choose a day and time.",agree:"Accept the terms to send.",fix:"Please fix the highlighted fields.",
    closed:"Online booking just closed. Please call us instead.",bad_date:"That day is no longer available. Please choose another day.",too_many:"Too many requests in a row. Try again in an hour or call us.",busy:"We’re very busy right now. Try again shortly or call us.",net:"Couldn’t send. Check your connection and try again.",other:"Something went wrong. Check your details and try again."}}
 };
 const $=id=>document.getElementById(id);
@@ -403,22 +405,28 @@ function render(){
   $("sumTime").textContent=whenText();
   $("sumPrice").textContent=P[st.size]?kr(P[st.size]):"—";
   $("ktwrap").hidden=lang==="en"&&$("f_nokt").checked;
+  const co=isCo();$("compwrap").hidden=!co;
+  $("l_name").textContent=t(co?"fContact":"fName");$("l_ref").textContent=t(co?"fRefCo":"fRefP");$("f_ref").placeholder=t(co?"fRefCoPh":"fRefPPh");
   $("send").disabled=st.sending;
 }
 
+/* Icelandic company ID numbers start with 4-7 (day + 40) */
+function isCo(){if(lang==="en"&&$("f_nokt").checked)return false;return /^[4-7]/.test($("f_kt").value.replace(/\D/g,""))}
 function setErr(id,k){const inp=$(id),p=inp.parentElement.querySelector(".err");inp.setAttribute("aria-invalid","true");p.dataset.k=k;p.textContent=T[lang].e[k];p.hidden=false;p.id=id+"_err";inp.setAttribute("aria-describedby",p.id)}
 function clearErr(id){if(id==="slot"){if($("formErr").dataset.k==="slot")showFormErr(null);return}const inp=$(id);if(!inp)return;const p=inp.parentElement.querySelector(".err");inp.removeAttribute("aria-invalid");inp.removeAttribute("aria-describedby");if(p){p.hidden=true;p.dataset.k=""}}
 function showFormErr(k){const e=$("formErr");e.dataset.k=k||"";e.textContent=k?T[lang].e[k]:"";e.hidden=!k}
-["f_name","f_kt","f_phone","f_email","f_plate","f_addr"].forEach(id=>$(id).addEventListener("input",()=>clearErr(id)));
+["f_name","f_kt","f_company","f_phone","f_email","f_plate","f_addr"].forEach(id=>$(id).addEventListener("input",()=>clearErr(id)));
+$("f_kt").addEventListener("input",()=>{const co=isCo();if(co!==!$("compwrap").hidden)render()});
 $("f_nokt").addEventListener("change",()=>{clearErr("f_kt");render()});
 $("f_agree").addEventListener("change",()=>{if($("formErr").dataset.k==="agree")showFormErr(null)});
 
 function validate(){
   const v=id=>$(id).value.trim();let first=null;const bad=(id,k)=>{setErr(id,k);if(!first)first=$(id)};
-  ["f_name","f_kt","f_phone","f_email","f_plate","f_addr"].forEach(clearErr);
+  ["f_name","f_kt","f_company","f_phone","f_email","f_plate","f_addr"].forEach(clearErr);
   if(v("f_name").length<2)bad("f_name","name");
   const noKt=lang==="en"&&$("f_nokt").checked;
   if(!noKt&&v("f_kt").replace(/\D/g,"").length!==10)bad("f_kt","kt");
+  if(isCo()&&v("f_company").length<2)bad("f_company","company");
   if(v("f_phone").replace(/\D/g,"").length<7)bad("f_phone","phone");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("f_email")))bad("f_email","email");
   if(v("f_plate").replace(/[^a-z0-9]/gi,"").length<2)bad("f_plate","plate");
@@ -435,18 +443,19 @@ $("st-form").addEventListener("submit",async e=>{
   e.preventDefault();if(st.sending)return;
   if(!validate())return;
   const v=id=>$(id).value.trim(),noKt=lang==="en"&&$("f_nokt").checked;
-  const p={name:v("f_name"),kt:noKt?"":v("f_kt"),noKt,phone:v("f_phone"),email:v("f_email"),plate:v("f_plate"),model:v("f_model"),size:st.size,date:st.day,time:st.slot,address:v("f_addr"),notes:v("f_notes"),lang,website:v("f_web")};
+  const p={name:v("f_name"),kt:noKt?"":v("f_kt"),noKt,company:isCo()?v("f_company"):"",ref:v("f_ref"),phone:v("f_phone"),email:v("f_email"),plate:v("f_plate"),model:v("f_model"),size:st.size,date:st.day,time:st.slot,address:v("f_addr"),notes:v("f_notes"),lang,website:v("f_web")};
   if(TEST)p.test=TEST;
   st.sending=true;render();
   try{
     await rpc("bd_request",{p});
     const when=whenText(),[a,b]=t("doneB").split("{e}");
     $("doneText").textContent=t("doneA")+when+a+p.email+b;
-    $("st-form").hidden=true;$("st-done").hidden=false;$("st-done").focus();
+    $("st-form").hidden=true;$("st-done").hidden=false;$("f_ref").value="";$("st-done").focus();
     $("boka").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(err){
     const m=String(err&&err.code||"");
     const k=m==="closed"?"closed":m==="bad_date"?"bad_date":m==="too_many"?"too_many":m==="busy"?"busy":err instanceof TypeError?"net":"other";
+    if(m==="bad_company"){setErr("f_company","company");showFormErr("fix");$("f_company").focus();return}
     if(k==="bad_date"){st.day=iso(DAYS[0]);st.slot=null}
     if(k==="closed"){st.info&&(st.info.open=false);show()}
     showFormErr(k);
